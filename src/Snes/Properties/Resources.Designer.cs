@@ -19,7 +19,7 @@ namespace Maseya.Snes.Properties {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     internal class Resources {
@@ -66,6 +66,15 @@ namespace Maseya.Snes.Properties {
         internal static string BufferTooSmall {
             get {
                 return ResourceManager.GetString("BufferTooSmall", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A NaN value was passed but is not allowed..
+        /// </summary>
+        internal static string InvalidNaNValue {
+            get {
+                return ResourceManager.GetString("InvalidNaNValue", resourceCulture);
             }
         }
         
