@@ -13,7 +13,7 @@ tab_width = 4
 
 # New line preferences
 end_of_line = crlf
-insert_final_newline = false
+insert_final_newline = true
 
 #### .NET Code Actions ####
 
@@ -266,8 +266,7 @@ dotnet_naming_style.beginswithunderscore.required_suffix =
 dotnet_naming_style.beginswithunderscore.word_separator =
 dotnet_naming_style.beginswithunderscore.capitalization = camel_case
 
-[*.{cs,vb}]
-insert_final_newline = true
+[*.cs]
 dotnet_style_coalesce_expression = true:error
 dotnet_style_null_propagation = true:error
 dotnet_style_prefer_is_null_check_over_reference_equality_method = true:error
