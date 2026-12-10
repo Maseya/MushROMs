@@ -124,6 +124,30 @@ public class Color32BppArgbTests
     }
 
     [Fact]
+    public void ExplicitConversion_FromColor32BppArgb_ConvertsComponents()
+    {
+        var original = new Color32BppArgb(128, 64, 128, 192);
+
+        var result = (ColorF)original;
+
+        Assert.Equal(128f / 255f, result.Alpha);
+        Assert.Equal(64f / 255f, result.Red);
+        Assert.Equal(128f / 255f, result.Green);
+        Assert.Equal(192f / 255f, result.Blue);
+    }
+
+    [Fact]
+    public void ExplicitConversion_ToColor32BppArgb_RoundsComponents()
+    {
+        var original = ColorF.FromArgb(
+            0.5f, 0.25f, 0.5f, 0.75f);
+
+        var result = (Color32BppArgb)original;
+
+        Assert.Equal(new Color32BppArgb(128, 64, 128, 191), result);
+    }
+
+    [Fact]
     public void Equals_CompareChannelValues()
     {
         var color = new Color32BppArgb(0x11, 0x22, 0x33, 0x44);

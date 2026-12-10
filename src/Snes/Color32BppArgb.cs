@@ -256,6 +256,44 @@ public unsafe struct Color32BppArgb : IEquatable<Color32BppArgb>
     }
 
     /// <summary>
+    /// Performs an explicit conversion from <see cref="Color32BppArgb"/> to
+    /// <see cref="ColorF"/>.
+    /// </summary>
+    /// <param name="color">
+    /// The value to convert.
+    /// </param>
+    /// <returns>
+    /// A <see cref="ColorF"/> that represents the converted value.
+    /// </returns>
+    public static explicit operator ColorF(Color32BppArgb color)
+    {
+        return ColorF.FromArgb(
+            color.A / (float)Byte.MaxValue,
+            color.R / (float)Byte.MaxValue,
+            color.G / (float)Byte.MaxValue,
+            color.B / (float)Byte.MaxValue);
+    }
+
+    /// <summary>
+    /// Performs an explicit conversion from <see cref="ColorF"/> to
+    /// <see cref="Color32BppArgb"/>.
+    /// </summary>
+    /// <param name="color">
+    /// The value to convert.
+    /// </param>
+    /// <returns>
+    /// A <see cref="Color32BppArgb"/> that represents the converted value.
+    /// </returns>
+    public static explicit operator Color32BppArgb(ColorF color)
+    {
+        return new Color32BppArgb(
+            (int)Math.Round(color.Alpha * Byte.MaxValue),
+            (int)Math.Round(color.Red * Byte.MaxValue),
+            (int)Math.Round(color.Green * Byte.MaxValue),
+            (int)Math.Round(color.Blue * Byte.MaxValue));
+    }
+
+    /// <summary>
     /// Returns the packed ARGB value as the hash code.
     /// </summary>
     /// <returns>

@@ -120,6 +120,9 @@
   <data name="BufferTooSmall" xml:space="preserve">
     <value>The buffer size is insufficient.</value>
   </data>
+  <data name="InvalidNaNValue" xml:space="preserve">
+    <value>A NaN value was passed but is not allowed.</value>
+  </data>
   <data name="InvalidTplHeader" xml:space="preserve">
     <value>The data must begin with the TPL header.</value>
   </data>
