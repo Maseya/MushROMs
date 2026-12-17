@@ -37,6 +37,7 @@ public static class AreaPixelRenderer
             drawData.Sprites,
             drawData.StartX,
             drawData.Size,
+            drawData.Zoom,
             drawData.Rectangles,
             drawData.SelectedIndex,
             drawData.SeparatorColor,
@@ -54,14 +55,17 @@ public static class AreaPixelRenderer
         IEnumerable<Sprite> sprites,
         int startX,
         Size size,
+        int zoom,
         IEnumerable<Rectangle> rectangles,
         int selectedIndex,
         Color separatorColor,
         Color passiveColor,
         Color selectColor)
     {
-        var viewWidth = ((size.Width - 1) / 8) + 1;
+        var viewWidth = (((size.Width / zoom) - 1) / 8) + 1;
         var imageWidth = viewWidth * 8;
+        var imageHeight = size.Height / zoom;
+        var imageSize = new Size(imageWidth, imageHeight);
         var pixels = RenderPixels(
             bgColor,
             palette,
@@ -70,7 +74,7 @@ public static class AreaPixelRenderer
             bg2,
             sprites,
             startX,
-            size);
+            imageSize);
 
         unsafe
         {
@@ -78,7 +82,7 @@ public static class AreaPixelRenderer
             {
                 using var image = new Bitmap(
                     imageWidth,
-                    size.Height,
+                    imageHeight,
                     imageWidth * 4,
                     PixelFormat.Format32bppArgb,
                     (IntPtr)scan0);
@@ -93,10 +97,24 @@ public static class AreaPixelRenderer
                     passiveColor,
                     selectColor);
 
-                graphics.InterpolationMode = InterpolationMode.NearestNeighbor;
-                graphics.SmoothingMode = SmoothingMode.None;
-                graphics.DrawImage(image, 0, 0, image.Width, image.Height);
-                graphics.Flush(FlushIntention.Sync);
+                var state = graphics.Save();
+                try
+                {
+                    graphics.PixelOffsetMode = PixelOffsetMode.Half;
+                    graphics.InterpolationMode = InterpolationMode.NearestNeighbor;
+                    graphics.SmoothingMode = SmoothingMode.None;
+                    graphics.DrawImage(
+                        image,
+                        0,
+                        0,
+                        image.Width * zoom,
+                        image.Height * zoom);
+                    graphics.Flush(FlushIntention.Sync);
+                }
+                finally
+                {
+                    graphics.Restore(state);
+                }
             }
         }
     }

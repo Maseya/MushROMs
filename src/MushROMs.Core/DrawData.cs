@@ -24,6 +24,7 @@ public readonly ref struct DrawData
         IEnumerable<Sprite> sprites,
         int startX,
         Size size,
+        int zoom,
         IEnumerable<Rectangle> rectangles,
         int selectedIndex,
         Color separatorColor,
@@ -38,6 +39,7 @@ public readonly ref struct DrawData
         Sprites = sprites;
         StartX = startX;
         Size = size;
+        Zoom = zoom;
         Rectangles = rectangles;
         SelectedIndex = selectedIndex;
         SeparatorColor = separatorColor;
@@ -81,6 +83,11 @@ public readonly ref struct DrawData
     }
 
     public Size Size
+    {
+        get;
+    }
+
+    public int Zoom
     {
         get;
     }
