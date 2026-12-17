@@ -1270,6 +1270,7 @@ public class MushROMsEditor : IMainEditor
     public DrawData GetDrawData(
         int startX,
         Size size,
+        int zoom,
         Color separatorColor,
         Color passiveColor,
         Color selectColor)
@@ -1289,6 +1290,7 @@ public class MushROMsEditor : IMainEditor
             EnumerateSprites(AnimationFrame),
             startX,
             size,
+            zoom,
             rectangles,
             selectedIndex,
             separatorColor,

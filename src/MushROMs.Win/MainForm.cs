@@ -20,9 +20,12 @@ using MushROMs.Win.Properties;
 using Core;
 
 using Maseya.Smas.Smb1;
+using MushROMs.Win.Controls;
 
 public partial class MainForm : Form, IMainView
 {
+    private int _zoom = 1;
+
     // TODO(swr): BrutatioEditor needs to be an interface. It's currently not an
     // interface because it is rapidly changing and I don't want to keep
     // changing the interface.
@@ -303,6 +306,38 @@ public partial class MainForm : Form, IMainView
         }
     }
 
+    public int Zoom
+    {
+        get
+        {
+            return _zoom;
+        }
+
+        set
+        {
+            value = Math.Clamp(value, 1, tsmZoom.DropDownItems.Count + 1);
+            if (Zoom == value)
+            {
+                return;
+            }
+
+            _zoom = value;
+            ((ToolStripRadioButtonMenuItem)tsmZoom.DropDownItems[value - 1])
+                .Checked = true;
+            areaControl.ClientSize = new Size(
+                areaControl.ClientSize.Width,
+                0x120 * Zoom);
+            // HACK(swr): Need actual non-client padding.
+            var verticalPadding = Height - ClientSize.Height;
+            MinimumSize = new Size(
+                MinimumSize.Width,
+                pnlAreaEditor.Location.Y + areaControl.Height + pnlHorizontalScroll.Height + verticalPadding);
+            Settings.Default.Zoom = Zoom;
+            Settings.Default.Save();
+            UpdateScrollBar();
+        }
+    }
+
     public MainPresenter Presenter
     {
         get;
@@ -407,6 +442,11 @@ public partial class MainForm : Form, IMainView
         tsmBig.Tag = PlayerState.Big;
         tsmFire.Tag = PlayerState.Fire;
 
+        tsrZoom1x.Tag = 1;
+        tsrZoom2x.Tag = 2;
+        tsrZoom3x.Tag = 3;
+        tsrZoom4x.Tag = 4;
+
         openFileNameSelector.OpenFileDialog.Title = "Open ROM";
         saveFileNameSelector.SaveFileDialog.Title = "Save ROM As...";
 
@@ -474,6 +514,8 @@ public partial class MainForm : Form, IMainView
         Presenter.AutoSaveHardCutoff = Settings.Default.AutoSaveHardCutoff;
 
         AnimationsEnabled = Settings.Default.AnimationsEnabled;
+
+        Zoom = Settings.Default.Zoom;
 
         // TODO(swr): Maybe start timer when rom is opened?
         StartTime = DateTime.Now;
@@ -663,6 +705,7 @@ public partial class MainForm : Form, IMainView
             var drawData = Presenter.GetDrawData(
                 startX: StartX,
                 size: areaControl.ClientSize,
+                zoom: Zoom,
                 separatorColor: Color.Blue,
                 passiveColor: Color.LightGreen,
                 selectColor: Color.White);
@@ -675,7 +718,8 @@ public partial class MainForm : Form, IMainView
         switch (e.Button)
         {
         case MouseButtons.Right:
-            Presenter.SetSelectedItem((e.X + (StartX * 8)) >> 4, e.Y >> 4);
+            var tile = GetTile(e.Location);
+            Presenter.SetSelectedItem(tile.X, tile.Y);
             if (cmsMain.Enabled)
             {
                 cmsMain.Show(areaControl, e.Location);
@@ -690,7 +734,8 @@ public partial class MainForm : Form, IMainView
         switch (e.Button)
         {
         case MouseButtons.Left:
-            Presenter.SetSelectedItem((e.X + (StartX * 8)) >> 4, e.Y >> 4);
+            var tile = GetTile(e.Location);
+            Presenter.SetSelectedItem(tile.X, tile.Y);
             Presenter.InitializeMoveItem();
             break;
         }
@@ -700,8 +745,19 @@ public partial class MainForm : Form, IMainView
     {
         if (e.Button == MouseButtons.Left)
         {
-            Presenter.MoveSelectedItem((e.X + (StartX * 8)) >> 4, e.Y >> 4);
+            var tile = GetTile(e.Location);
+            Presenter.MoveSelectedItem(tile.X, tile.Y);
         }
+    }
+
+    private Point GetTile(Point location)
+    {
+        var origin = new Point(
+            StartX * 8 * Zoom,
+            0 * 8 * Zoom);
+        return new Point(
+            ((location.X + origin.X) / Zoom) >> 4,
+            ((location.Y + origin.Y) / Zoom) >> 4);
     }
 
     private void AreaControl_MouseUp(object sender, MouseEventArgs e)
@@ -746,7 +802,7 @@ public partial class MainForm : Form, IMainView
     {
         // TODO(swr): There are quite a few assumption here. Let's remove some
         // of these constants.
-        var viewWidth = ((areaControl.ClientSize.Width - 1) / 8) + 1;
+        var viewWidth = ((areaControl.ClientSize.Width - 1) / (8 * Zoom)) + 1;
         hsbStartX.Maximum = 0x400 - viewWidth + 0x1F;
         hsbStartX.SmallChange = 1;
         hsbStartX.LargeChange = 0x20;
@@ -871,5 +927,16 @@ public partial class MainForm : Form, IMainView
         {
             LastFrame = CurrentFrame;
         }
+    }
+
+    private void Zoom_CheckedChanged(object sender, EventArgs e)
+    {
+        var tsm = (ToolStripMenuItem)sender;
+        if (!tsm.Checked)
+        {
+            return;
+        }
+
+        Zoom = (int)tsm.Tag!;
     }
 }

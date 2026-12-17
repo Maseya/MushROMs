@@ -485,6 +485,7 @@ public class MainPresenter
     public DrawData GetDrawData(
         int startX,
         Size size,
+        int zoom,
         Color separatorColor,
         Color passiveColor,
         Color selectColor)
@@ -492,6 +493,7 @@ public class MainPresenter
         return MainEditor.GetDrawData(
             startX,
             size,
+            zoom,
             separatorColor,
             passiveColor,
             selectColor);
