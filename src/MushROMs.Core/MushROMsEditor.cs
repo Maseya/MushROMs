@@ -729,7 +729,6 @@ public class MushROMsEditor : IMainEditor
 
         // These should never throw.
         Rom = rom;
-        Path = path;
         GameData = gameData;
         GameData.GfxData.ReadStaticData(PixelData);
         GameData.GfxData.ReadAnimationFrame(0, PixelData);
@@ -739,11 +738,13 @@ public class MushROMsEditor : IMainEditor
         // Internally, these should never throw. However, they call events, which we
         // cannot control. If an event throws, it could mess up our state. But if this
         // is true, then it becomes the responsibility of the event caller to fix this.
-        OnFileOpened(EventArgs.Empty);
         SetAreaNumberInternal(
             oldAreaNumber: 0,
             newAreaNumber: GameData.AreaLoader.GetAreaNumber(world: 0, level: 0),
             discardHistory: true);
+
+        Path = path;
+        OnFileOpened(EventArgs.Empty);
     }
 
     private void TilemapLoaderAsm_LoadTileset(object? sender, TilesetEventArgs e)
