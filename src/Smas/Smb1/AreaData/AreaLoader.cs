@@ -192,6 +192,24 @@ public class AreaLoader
         return areaNumber & 0x1F;
     }
 
+    public byte GetWorldStartLevelIndex(int world)
+    {
+        return WorldAreaNumberOffsetTable[world];
+    }
+
+    public int GetNumberOfLevelsInWorld(int world)
+    {
+        // TODO: Modify ROM to specify number of levels in last world.
+        if (world == NumberOfWorlds - 1)
+        {
+            return 4;
+        }
+
+        var next = GetWorldStartLevelIndex(world + 1);
+        var start = GetWorldStartLevelIndex(world);
+        return next - start;
+    }
+
     public static int AreaNumberFromAreaType(AreaType areaType, int reducedAreaNumber)
     {
         return reducedAreaNumber | ((int)areaType << 5);
@@ -213,7 +231,7 @@ public class AreaLoader
     {
         var worldAreaStart = WorldAreaNumberOffsetTable[world];
         var levelIndex = worldAreaStart + level;
-        return (byte)(levelIndex < NumberOfAreas
+        return (byte)(levelIndex < AreaNumberTable.Length
             ? AreaNumberTable[levelIndex] & 0x7F
             : 0);
     }
@@ -278,6 +296,61 @@ public class AreaLoader
         throw new ArgumentOutOfRangeException(
             nameof(spriteAreaIndex),
             "Value does not correspond to valid areaType location.");
+    }
+
+    /// <summary>
+    /// Creates a <see cref="WorldTree"/> for all levels in all worlds in the
+    /// game data in this <see cref="AreaLoader"/> instance.
+    /// </summary>
+    /// <returns>
+    /// A tree containing the worlds and levels represented by this instance.
+    /// </returns>
+    public WorldTree CreateWorldTree()
+    {
+        var result = new WorldTree();
+        for (var world = 0; world < NumberOfWorlds; world++)
+        {
+            var worldNode = new WorldNode();
+            result.WorldNodes.Add(worldNode);
+
+            var subAreas = new HashSet<SubArea>();
+            var numberOfLevels = GetNumberOfLevelsInWorld(world);
+            for (var level = 0; level < numberOfLevels; level++)
+            {
+                var areaNumber = GetAreaNumber(world, level);
+                var objectAreaIndex = GetObjectAreaIndex(areaNumber);
+                var spriteAreaIndex = GetSpriteAreaIndex(areaNumber);
+                var areaSpriteData = AreaSpriteData[spriteAreaIndex];
+                var header = Headers[objectAreaIndex];
+
+                // Add this area as a sub area if it's the autowalk area
+                // to the true main area.
+                if (header.IsAutoWalkArea)
+                {
+                    _ = subAreas.Add(new SubArea(areaNumber, 0));
+                    continue;
+                }
+
+                // Add all sub areas of the current area.
+                var currentSubAreas = areaSpriteData.GetSubAreas(world);
+                foreach (var subArea in currentSubAreas)
+                {
+                    if (subArea.Area != areaNumber)
+                    {
+                        _ = subAreas.Add(new SubArea(subArea.Area, subArea.Page));
+                    }
+                }
+
+                // Add the new level node.
+                var levelNode = new LevelNode(areaNumber, subAreas);
+                worldNode.LevelNodes.Add(levelNode);
+
+                // Clear the sub areas for the next level.
+                subAreas.Clear();
+            }
+        }
+
+        return result;
     }
 
     public void WriteObjectData(

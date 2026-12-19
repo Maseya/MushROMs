@@ -834,6 +834,13 @@ public class MushROMsEditor : IMainEditor
         FileClosed?.Invoke(this, EventArgs.Empty);
     }
 
+    public WorldTree GenerateWorldTree()
+    {
+        return GameData is not null
+            ? GameData.AreaLoader.CreateWorldTree()
+            : throw new InvalidOperationException();
+    }
+
     public bool IsValidAreaNumber(int areaNumber)
     {
         return GameData is not null

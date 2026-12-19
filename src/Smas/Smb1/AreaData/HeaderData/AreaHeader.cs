@@ -198,6 +198,16 @@ public struct AreaHeader : IEquatable<AreaHeader>
         }
     }
 
+    public readonly bool IsAutoWalkArea
+    {
+        get
+        {
+            return StartYPosition is
+                StartYPosition.PipeIntroYB0 or
+                StartYPosition.AltPipeIntroYB0;
+        }
+    }
+
     /// <summary>
     /// Gets or sets the terrain layout to use when starting the area.
     /// </summary>

@@ -98,7 +98,7 @@ namespace MushROMs.Win
             ttbJumpToArea = new ToolStripTextBox();
             tsbJumpToArea = new ToolStripButton();
             toolStripSeparator4 = new ToolStripSeparator();
-            tsbLoadAreaByLevel = new ToolStripButton();
+            tsbLoadArea = new ToolStripButton();
             toolStripSeparator3 = new ToolStripSeparator();
             tsbUndo = new ToolStripButton();
             tsbRedo = new ToolStripButton();
@@ -141,6 +141,7 @@ namespace MushROMs.Win
             cmiClearRecent = new ToolStripMenuItem();
             pnlAreaEditor = new Panel();
             pnlHorizontalScroll = new Panel();
+            selectAreaView = new MushROMs.Win.Views.SelectAreaView(components);
             mnuMain.SuspendLayout();
             toolStrip.SuspendLayout();
             cmsMain.SuspendLayout();
@@ -278,7 +279,7 @@ namespace MushROMs.Win
             tsmUndo.Image = Properties.Resources.arrow_rotate_left_solid;
             tsmUndo.Name = "tsmUndo";
             tsmUndo.ShortcutKeys = Keys.Control | Keys.Z;
-            tsmUndo.Size = new Size(207, 22);
+            tsmUndo.Size = new Size(211, 26);
             tsmUndo.Text = "&Undo";
             tsmUndo.Click += Undo_Click;
             // 
@@ -288,14 +289,14 @@ namespace MushROMs.Win
             tsmRedo.Image = Properties.Resources.arrow_rotate_right_solid;
             tsmRedo.Name = "tsmRedo";
             tsmRedo.ShortcutKeys = Keys.Control | Keys.Y;
-            tsmRedo.Size = new Size(207, 22);
+            tsmRedo.Size = new Size(211, 26);
             tsmRedo.Text = "&Redo";
             tsmRedo.Click += Redo_Click;
             // 
             // toolStripSeparator7
             // 
             toolStripSeparator7.Name = "toolStripSeparator7";
-            toolStripSeparator7.Size = new Size(204, 6);
+            toolStripSeparator7.Size = new Size(208, 6);
             // 
             // tsmCut
             // 
@@ -303,7 +304,7 @@ namespace MushROMs.Win
             tsmCut.Image = Properties.Resources.scissors_solid;
             tsmCut.Name = "tsmCut";
             tsmCut.ShortcutKeys = Keys.Control | Keys.X;
-            tsmCut.Size = new Size(207, 22);
+            tsmCut.Size = new Size(211, 26);
             tsmCut.Text = "Cu&t";
             tsmCut.Click += Cut_Click;
             // 
@@ -313,7 +314,7 @@ namespace MushROMs.Win
             tsmCopy.Image = Properties.Resources.copy_regular;
             tsmCopy.Name = "tsmCopy";
             tsmCopy.ShortcutKeys = Keys.Control | Keys.C;
-            tsmCopy.Size = new Size(207, 22);
+            tsmCopy.Size = new Size(211, 26);
             tsmCopy.Text = "&Copy";
             tsmCopy.Click += Copy_Click;
             // 
@@ -323,14 +324,14 @@ namespace MushROMs.Win
             tsmPaste.Image = Properties.Resources.paste_regular;
             tsmPaste.Name = "tsmPaste";
             tsmPaste.ShortcutKeys = Keys.Control | Keys.V;
-            tsmPaste.Size = new Size(207, 22);
+            tsmPaste.Size = new Size(211, 26);
             tsmPaste.Text = "&Paste";
             tsmPaste.Click += Paste_Click;
             // 
             // toolStripSeparator8
             // 
             toolStripSeparator8.Name = "toolStripSeparator8";
-            toolStripSeparator8.Size = new Size(204, 6);
+            toolStripSeparator8.Size = new Size(208, 6);
             // 
             // tsmAddItem
             // 
@@ -338,7 +339,7 @@ namespace MushROMs.Win
             tsmAddItem.Image = Properties.Resources.plus_solid;
             tsmAddItem.Name = "tsmAddItem";
             tsmAddItem.ShortcutKeys = Keys.Insert;
-            tsmAddItem.Size = new Size(207, 22);
+            tsmAddItem.Size = new Size(211, 26);
             tsmAddItem.Text = "&Add Item";
             tsmAddItem.Click += AddItem_Click;
             // 
@@ -348,7 +349,7 @@ namespace MushROMs.Win
             tsmRemoveItem.Image = Properties.Resources.minus_solid;
             tsmRemoveItem.Name = "tsmRemoveItem";
             tsmRemoveItem.ShortcutKeys = Keys.Delete;
-            tsmRemoveItem.Size = new Size(207, 22);
+            tsmRemoveItem.Size = new Size(211, 26);
             tsmRemoveItem.Text = "&Remove Item";
             tsmRemoveItem.Click += RemoveItem_Click;
             // 
@@ -358,7 +359,7 @@ namespace MushROMs.Win
             tsmDeleteAll.Image = Properties.Resources.trash_can_solid;
             tsmDeleteAll.Name = "tsmDeleteAll";
             tsmDeleteAll.ShortcutKeys = Keys.Control | Keys.Shift | Keys.Delete;
-            tsmDeleteAll.Size = new Size(207, 22);
+            tsmDeleteAll.Size = new Size(211, 26);
             tsmDeleteAll.Text = "&Delete All";
             tsmDeleteAll.Click += DeleteAll_Click;
             // 
@@ -374,15 +375,15 @@ namespace MushROMs.Win
             tsmLoadArea.Enabled = false;
             tsmLoadArea.Image = Properties.Resources.folder_tree_solid;
             tsmLoadArea.Name = "tsmLoadArea";
-            tsmLoadArea.Size = new Size(183, 22);
-            tsmLoadArea.Text = "Load Area";
+            tsmLoadArea.Size = new Size(187, 26);
+            tsmLoadArea.Text = "Load Level";
             tsmLoadArea.Click += LoadArea_Click;
             // 
             // tsmExportTileData
             // 
             tsmExportTileData.Enabled = false;
             tsmExportTileData.Name = "tsmExportTileData";
-            tsmExportTileData.Size = new Size(183, 22);
+            tsmExportTileData.Size = new Size(187, 26);
             tsmExportTileData.Text = "Export Tile Data";
             tsmExportTileData.Click += ExportTileData_Click;
             // 
@@ -391,7 +392,7 @@ namespace MushROMs.Win
             tsmEditHeader.Enabled = false;
             tsmEditHeader.Name = "tsmEditHeader";
             tsmEditHeader.ShortcutKeys = Keys.Control | Keys.H;
-            tsmEditHeader.Size = new Size(183, 22);
+            tsmEditHeader.Size = new Size(187, 26);
             tsmEditHeader.Text = "Edit Header";
             tsmEditHeader.Click += EditHeader_Click;
             // 
@@ -401,7 +402,7 @@ namespace MushROMs.Win
             tsmSpriteMode.Image = Properties.Resources.alien;
             tsmSpriteMode.Name = "tsmSpriteMode";
             tsmSpriteMode.ShortcutKeys = Keys.Control | Keys.M;
-            tsmSpriteMode.Size = new Size(183, 22);
+            tsmSpriteMode.Size = new Size(187, 26);
             tsmSpriteMode.Text = "Sprite Mode";
             tsmSpriteMode.Click += SpriteMode_Click;
             // 
@@ -542,20 +543,20 @@ namespace MushROMs.Win
             // 
             tsmSettings.Image = Properties.Resources.gear_solid;
             tsmSettings.Name = "tsmSettings";
-            tsmSettings.Size = new Size(151, 22);
+            tsmSettings.Size = new Size(184, 26);
             tsmSettings.Text = "Settings";
             tsmSettings.Click += Settings_Click;
             // 
             // toolStripSeparator12
             // 
             toolStripSeparator12.Name = "toolStripSeparator12";
-            toolStripSeparator12.Size = new Size(148, 6);
+            toolStripSeparator12.Size = new Size(181, 6);
             // 
             // tsmSpecialThanks
             // 
             tsmSpecialThanks.Image = Properties.Resources.hands_clapping_solid;
             tsmSpecialThanks.Name = "tsmSpecialThanks";
-            tsmSpecialThanks.Size = new Size(151, 22);
+            tsmSpecialThanks.Size = new Size(184, 26);
             tsmSpecialThanks.Text = "Special &Thanks";
             tsmSpecialThanks.Click += SpecialThanks_Click;
             // 
@@ -565,13 +566,13 @@ namespace MushROMs.Win
             tsmAbout.Image = Properties.Resources.circle_question_regular;
             tsmAbout.Name = "tsmAbout";
             tsmAbout.ShortcutKeys = Keys.F1;
-            tsmAbout.Size = new Size(151, 22);
+            tsmAbout.Size = new Size(184, 26);
             tsmAbout.Text = "&About";
             // 
             // toolStrip
             // 
             toolStrip.ImageScalingSize = new Size(20, 20);
-            toolStrip.Items.AddRange(new ToolStripItem[] { tsbOpen, tsbOpenRecent, tsbSave, toolStripSeparator, tslJumpToArea, ttbJumpToArea, tsbJumpToArea, toolStripSeparator4, tsbLoadAreaByLevel, toolStripSeparator3, tsbUndo, tsbRedo, toolStripSeparator2, tsbCut, tsbCopy, tsbPaste, toolStripSeparator5, tsbAddItem, tsbRemoveItem, tsbDeleteAll, toolStripSeparator6, tsbSpriteMode, toolStripSeparator9, tsbSpecialThanks, tsbHelp });
+            toolStrip.Items.AddRange(new ToolStripItem[] { tsbOpen, tsbOpenRecent, tsbSave, toolStripSeparator, tslJumpToArea, ttbJumpToArea, tsbJumpToArea, toolStripSeparator4, tsbLoadArea, toolStripSeparator3, tsbUndo, tsbRedo, toolStripSeparator2, tsbCut, tsbCopy, tsbPaste, toolStripSeparator5, tsbAddItem, tsbRemoveItem, tsbDeleteAll, toolStripSeparator6, tsbSpriteMode, toolStripSeparator9, tsbSpecialThanks, tsbHelp });
             toolStrip.Location = new Point(0, 24);
             toolStrip.Name = "toolStrip";
             toolStrip.Size = new Size(1500, 27);
@@ -647,17 +648,17 @@ namespace MushROMs.Win
             toolStripSeparator4.Name = "toolStripSeparator4";
             toolStripSeparator4.Size = new Size(6, 27);
             // 
-            // tsbLoadAreaByLevel
+            // tsbLoadArea
             // 
-            tsbLoadAreaByLevel.DisplayStyle = ToolStripItemDisplayStyle.Image;
-            tsbLoadAreaByLevel.Enabled = false;
-            tsbLoadAreaByLevel.Image = Properties.Resources.folder_tree_solid;
-            tsbLoadAreaByLevel.ImageTransparentColor = Color.Magenta;
-            tsbLoadAreaByLevel.Name = "tsbLoadAreaByLevel";
-            tsbLoadAreaByLevel.Size = new Size(24, 24);
-            tsbLoadAreaByLevel.Text = "Load area by level";
-            tsbLoadAreaByLevel.ToolTipText = "Load area by level (not yet implemented)";
-            tsbLoadAreaByLevel.Click += LoadArea_Click;
+            tsbLoadArea.DisplayStyle = ToolStripItemDisplayStyle.Image;
+            tsbLoadArea.Enabled = false;
+            tsbLoadArea.Image = Properties.Resources.folder_tree_solid;
+            tsbLoadArea.ImageTransparentColor = Color.Magenta;
+            tsbLoadArea.Name = "tsbLoadArea";
+            tsbLoadArea.Size = new Size(24, 24);
+            tsbLoadArea.Text = "Load area by level";
+            tsbLoadArea.ToolTipText = "Load level";
+            tsbLoadArea.Click += LoadArea_Click;
             // 
             // toolStripSeparator3
             // 
@@ -988,6 +989,10 @@ namespace MushROMs.Win
             pnlHorizontalScroll.Size = new Size(1500, 17);
             pnlHorizontalScroll.TabIndex = 7;
             // 
+            // selectAreaView
+            // 
+            selectAreaView.Owner = this;
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -1042,7 +1047,7 @@ namespace MushROMs.Win
         private System.Windows.Forms.HScrollBar hsbStartX;
         private System.Windows.Forms.ToolStripMenuItem tsmLevel;
         private System.Windows.Forms.ToolStripMenuItem tsmLoadArea;
-        private System.Windows.Forms.ToolStripButton tsbLoadAreaByLevel;
+        private System.Windows.Forms.ToolStripButton tsbLoadArea;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator4;
         private System.Windows.Forms.ToolStripMenuItem tsmExportTileData;
         private System.Windows.Forms.ToolStripMenuItem tsmView;
@@ -1126,6 +1131,7 @@ namespace MushROMs.Win
         private Controls.ToolStripRadioButtonMenuItem tsrZoom4x;
         private Panel pnlHorizontalScroll;
         private Panel pnlAreaEditor;
+        private Views.SelectAreaView selectAreaView;
     }
 }
 
