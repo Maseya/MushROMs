@@ -352,7 +352,8 @@ public static class AreaPixelRenderer
                     var paletteIndex = tile8.PaletteIndex * 0x10;
                     var pixelIndex = tile8.TileIndex * 0x40;
                     var func = TransformPixel(sprite.TileProperties);
-                    var pixelRow = (sprite.Y * imageWidth) + sprite.X - (startX * 8);
+                    var pixelRow =
+                        (sprite.Y * imageWidth) + sprite.X + firstX - (startX * 8);
 
                     for (var y = 0; y < 8; y++, pixelIndex += 8)
                     {
