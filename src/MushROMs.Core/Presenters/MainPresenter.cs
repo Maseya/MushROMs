@@ -27,6 +27,7 @@ public class MainPresenter
         IFileNameSelector openFileNameSelector,
         IFileNameSelector saveFileNameSelector,
         ISaveOnClosePrompt saveOnClosePrompt,
+        ISelectAreaView selectAreaView,
         IHeaderEditorView headerEditor,
         IObjectEditorView objectEditor,
         ISpriteEditorView spriteEditor)
@@ -38,6 +39,7 @@ public class MainPresenter
         OpenFileNameSelector = openFileNameSelector;
         SaveFileNameSelector = saveFileNameSelector;
         SaveOnClosePrompt = saveOnClosePrompt;
+        SelectAreaView = selectAreaView;
         HeaderEditorView = headerEditor;
         ObjectEditorView = objectEditor;
         SpriteEditorView = spriteEditor;
@@ -174,6 +176,11 @@ public class MainPresenter
     }
 
     private ISaveOnClosePrompt SaveOnClosePrompt
+    {
+        get;
+    }
+
+    private ISelectAreaView SelectAreaView
     {
         get;
     }
@@ -331,7 +338,16 @@ public class MainPresenter
 
     public void LoadAreaByLevel()
     {
-        throw new NotImplementedException();
+        SelectAreaView.InitializeWorldAndLevelNodes(MainEditor.GenerateWorldTree());
+        if (SelectAreaView.Prompt())
+        {
+            var wla = SelectAreaView.WorldLevelArea;
+            SetAreaNumber(wla.AreaNumber);
+            if (wla.IsSubArea)
+            {
+                SetStartX(wla.SubAreaPage * 0x20);
+            }
+        }
     }
 
     public bool IsValidAreaNumber(int areaNumber)

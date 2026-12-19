@@ -42,6 +42,7 @@ public partial class MainForm : Form, IMainView
             openFileNameSelector,
             saveFileNameSelector,
             saveOnClosePrompt,
+            selectAreaView,
             headerEditor,
             objectEditor,
             spriteEditor);
@@ -72,9 +73,9 @@ public partial class MainForm : Form, IMainView
             tsmSaveAs.Enabled =
             tsmClose.Enabled =
             tsmLoadArea.Enabled =
+            tsbLoadArea.Enabled =
             tsbJumpToArea.Enabled =
             ttbJumpToArea.Enabled = value;
-            //tsbLoadAreaByLevel.Enabled = value;
             SetRunEmulatorEnabled();
         }
     }
@@ -820,7 +821,7 @@ public partial class MainForm : Form, IMainView
 
     private void LoadArea_Click(object sender, EventArgs e)
     {
-        _ = MessageBox.Show("Not yet implemented");
+        Presenter.LoadAreaByLevel();
     }
 
     private void ObjectListView_AddItem_Click(object sender, EventArgs e)
