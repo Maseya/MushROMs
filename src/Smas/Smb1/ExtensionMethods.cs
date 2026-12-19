@@ -13,6 +13,7 @@ using System.Collections.Immutable;
 using AreaData.ObjectData;
 using AreaData.SpriteData;
 
+using Maseya.Smas.Smb1.AreaData;
 using Maseya.Smas.Smb1.AreaData.HeaderData;
 
 public static class ExtensionMethods
@@ -88,6 +89,25 @@ public static class ExtensionMethods
         }
 
         yield return AreaSpriteCommand.TerminationCode;
+    }
+
+    public static IEnumerable<SubArea> GetSubAreas(
+        this IEnumerable<AreaSpriteCommand> commands, int world = -1)
+    {
+        foreach (var command in commands)
+        {
+            if (command.IsThreeByteCommand)
+            {
+                if (command.WorldLimit < world)
+                {
+                    continue;
+                }
+
+                yield return new SubArea(
+                    command.AreaNumber,
+                    command.AreaPointerScreen);
+            }
+        }
     }
 
     public static ForegroundScenery SafeValue(this ForegroundScenery scenery)
